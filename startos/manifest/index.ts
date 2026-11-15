@@ -5,7 +5,7 @@ export const manifest = setupManifest({
   id: 'dash',
   title: 'Dash Core',
   license: 'MIT',
-  packageRepo: 'https://github.com/YOUR-GITHUB-USER/dash-startos',
+  packageRepo: 'https://github.com/bitcoinismoral/dash-startos',
   upstreamRepo: 'https://github.com/dashpay/dash',
   marketingUrl: 'https://www.dash.org/',
   donationUrl: null,
