@@ -18,7 +18,7 @@ export const manifest = setupManifest({
       source: {
         dockerBuild: {
           buildArgs: {
-            VERSION: '24.0.2',
+            VERSION: '24.0.7',
           },
         },
       },

@@ -1,14 +1,14 @@
 import { IMPOSSIBLE, VersionInfo } from '@start9labs/start-sdk'
 
 export const current = VersionInfo.of({
-  version: '24.0.2:0',
+  version: '24.0.7:0',
   releaseNotes: {
     en_US:
-      'Dash Core 24.0.2. This release carries the mandatory v24 network upgrade (hard fork): every node must run v24 before it activates, and masternodes that stay on v23 receive PoSe penalties. It also fixes a memory leak in v24.0.0. On the first start, nodes with the address, spent and timestamp indexes enabled migrate them to a new database, which can take 20-40 minutes or longer. New node wallets are now descriptor wallets; the existing wallet keeps working. Downgrading to v23 is not supported.',
+      'Dash Core 24.0.7. Fixes a way for a single masternode operator to make nodes disagree on whether a superblock is paid, which could split the network at a superblock height; masternodes and nodes that follow governance should upgrade before the next superblock. Also includes the fixes from 24.0.3, 24.0.5 and 24.0.6: masternodes no longer cast extra governance votes, several denial-of-service and crash fixes, index startup after an unclean stop, and InstantSend handling in a full mempool. No configuration changes are needed.',
   },
   migrations: {
-    // dash.conf needs no changes: this package sets none of the options
-    // that v24 masternodes refuse, and Dash Core migrates its own indexes.
+    // Patch releases within v24: dash.conf needs no changes. This package
+    // never sets -maxmempool, which v24.0.5+ masternodes require to be >= 500.
     up: async ({ effects }) => {},
     down: IMPOSSIBLE,
   },
